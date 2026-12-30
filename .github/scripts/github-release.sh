@@ -107,7 +107,7 @@ cmd_publish() {
         echo "${tag} is already published with exactly the verified assets."
         return 0
       fi
-      err "${tag} is published but its assets are not the verified set; this needs a person (see docs/publishing.md)"
+      err "${tag} is published but its assets are not the verified set; this needs a person (see docs/project/procedure/publishing.md)"
     fi
     echo "deleting draft ${id} left by an interrupted attempt"
     gh api -X DELETE "repos/${GH_REPO}/releases/${id}" >/dev/null

@@ -19,7 +19,7 @@ name: Release (Auto)
 # correct; recovery is "Re-run failed jobs" on the same run. Resume mode (HEAD
 # is a tagged release commit) only checks that the release is complete; it
 # never rebuilds or uploads. With dry_run,
-# everything up to build-verify runs and nothing lands. docs/publishing.md has
+# everything up to build-verify runs and nothing lands. docs/project/procedure/publishing.md has
 # the recipes.
 on:
   push:
@@ -417,7 +417,7 @@ jobs:
           dist plan --tag="${TAG}" --output-format=json > "${RUNNER_TEMP}/plan.json"
           .github/scripts/dist-assets.sh "${RUNNER_TEMP}/plan.json" > "${RUNNER_TEMP}/planned.txt"
           if ! .github/scripts/github-release.sh check-published "${TAG}" "${RUNNER_TEMP}/planned.txt"; then
-            echo "::error::${TAG} has no complete public GitHub Release. Resume never rebuilds or uploads: open the run that pushed ${TAG} and use 'Re-run failed jobs' there (it holds the verified artifacts). See docs/publishing.md."
+            echo "::error::${TAG} has no complete public GitHub Release. Resume never rebuilds or uploads: open the run that pushed ${TAG} and use 'Re-run failed jobs' there (it holds the verified artifacts). See docs/project/procedure/publishing.md."
             exit 1
           fi
 
@@ -427,7 +427,7 @@ jobs:
         run: |
           set -euo pipefail
           if ! .github/scripts/registries-complete.sh "${TAG#v}"; then
-            echo "::error::${TAG} is not on every registry. Resume never uploads unverified files: open the run that pushed ${TAG} and use 'Re-run failed jobs' there (it holds the verified python-dist artifact). See docs/publishing.md."
+            echo "::error::${TAG} is not on every registry. Resume never uploads unverified files: open the run that pushed ${TAG} and use 'Re-run failed jobs' there (it holds the verified python-dist artifact). See docs/project/procedure/publishing.md."
             exit 1
           fi
           echo "${TAG} is complete: GitHub Release, crates.io and PyPI."

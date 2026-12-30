@@ -1,21 +1,33 @@
-# Publishing
+---
+description: How a push to main becomes a release on GitHub, crates.io and PyPI — the inspector's decision, verification before anything is visible, the dry run, and how to recover a release that stopped halfway.
+---
+
+# Publishing — Procedure
+
+## Goal
+
+Every change on `main` that reaches consumers is released once, and the shipped
+bytes are the verified bytes.
 
 One version covers the whole repository: `pyproject.toml`, the root
 `Cargo.toml` (`[workspace.package] version` and the `instrukt-ai-logging` pin
 in `[workspace.dependencies]`), `uv.lock` and `Cargo.lock`.
 `python3 .github/scripts/version.py check` verifies they agree. Only the
-release bumps it. A release publishes three things for one tag `vX.Y.Z`:
+release bumps it.
 
-- **GitHub Release**: exactly 13 files. The `instrukt-ai-logs` +
-  `instrukt-ai-log-setup` archives for aarch64/x86_64 macOS and x86_64/aarch64
-  Linux (gnu), each with its `.sha256`, plus `sha256.sum`, the shell installer
-  `instrukt-ai-logs-installer.sh`, `source.tar.gz` with its `.sha256`, and
-  `dist-manifest.json`.
-- **crates.io**: `instrukt-ai-logging` (writer crate), then `instrukt-ai-logs`
-  (the tool).
-- **PyPI**: `instruktai-python-logger` (the Python writer SDK).
+## Preconditions
 
-## The rule: the shipped bytes are the verified bytes
+- The crates.io account behind `CARGO_REGISTRY_TOKEN` has a verified email
+  address, which crates.io requires for every upload. The owner has confirmed
+  this, and the record agrees: the v0.7.0 publish run (41967787010) was refused
+  with "A verified email address is required", and the v0.7.2 run later the
+  same day, with the same token, published both crates. The preflight does not
+  re-check it because crates.io reports the status only to a signed-in website
+  session (`/api/v1/me` refuses API tokens).
+- Branch protection on `main` must let `github-actions[bot]` push, or `land`
+  fails (nothing is visible then).
+
+## Steps
 
 Every push to `main` runs `Release (Auto)` (`auto-release.yml`). It builds and
 verifies the release at its final version before anything becomes visible,
@@ -85,19 +97,7 @@ A crates.io or PyPI version cannot be deleted, only yanked, and a yanked number
 is burnt for good. So nothing reaches a registry before the tag and the GitHub
 Release are in place, and nothing is tagged before the artifacts are verified.
 
-### Account preconditions
-
-- The crates.io account behind `CARGO_REGISTRY_TOKEN` has a verified email
-  address, which crates.io requires for every upload. The owner has confirmed
-  this, and the record agrees: the v0.7.0 publish run (41967787010) was refused
-  with "A verified email address is required", and the v0.7.2 run later the
-  same day, with the same token, published both crates. The preflight does not
-  re-check it because crates.io reports the status only to a signed-in website
-  session (`/api/v1/me` refuses API tokens).
-- Branch protection on `main` must let `github-actions[bot]` push, or `land`
-  fails (nothing is visible then).
-
-## Dry run
+### Dry run
 
 ```sh
 gh workflow run auto-release.yml --ref main -f dry_run=true
@@ -108,7 +108,25 @@ Steps 1–6 run in full, including the preflight and the whole build-verify.
 reports "dry run", the inspector's bump and rationale, the version, and the
 verified asset table. A push to `main` always runs without `dry_run`.
 
-## Failure semantics and recovery
+A dry run waits in the same queue as the releases, and GitHub keeps only one
+run waiting there: a newly started one cancels the one that waits. Start a dry
+run only when no `Release (Auto)` run is running or waiting. If one was
+cancelled this way, use "Re-run all jobs" on it.
+
+## Outputs
+
+A release publishes three things for one tag `vX.Y.Z`:
+
+- **GitHub Release**: exactly 13 files. The `instrukt-ai-logs` +
+  `instrukt-ai-log-setup` archives for aarch64/x86_64 macOS and x86_64/aarch64
+  Linux (gnu), each with its `.sha256`, plus `sha256.sum`, the shell installer
+  `instrukt-ai-logs-installer.sh`, `source.tar.gz` with its `.sha256`, and
+  `dist-manifest.json`.
+- **crates.io**: `instrukt-ai-logging` (writer crate), then `instrukt-ai-logs`
+  (the tool).
+- **PyPI**: `instruktai-python-logger` (the Python writer SDK).
+
+## Recovery
 
 **Up to and including `build-verify`**, nothing exists outside the run: no
 commit on `main`, no tag, no release, no upload. Fix the cause on `main`; the

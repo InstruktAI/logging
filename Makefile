@@ -72,8 +72,7 @@ lint:
 test:
 	@echo "Running tests..."
 	@SNAPSHOT_UPDATE="$(SNAPSHOT_UPDATE)" bash -eu -o pipefail -c '\
-		pytest_args=(); if [ -n "$$SNAPSHOT_UPDATE" ]; then pytest_args+=("--snapshot-update"); fi; \
-		uv run pytest "$${pytest_args[@]}"; \
+		if [ -n "$$SNAPSHOT_UPDATE" ]; then uv run pytest --snapshot-update; else uv run pytest; fi; \
 		run_frontend_test() { if command -v pnpm >/dev/null 2>&1; then pnpm test "$$@"; else npm test "$$@"; fi; }; \
 		if [ -d frontend ] && [ -f frontend/package.json ]; then if [ -n "$$SNAPSHOT_UPDATE" ]; then (cd frontend && run_frontend_test -- -u); else (cd frontend && run_frontend_test); fi; fi; \
 		if [ -f Cargo.toml ]; then cargo test --workspace; fi; \
@@ -106,7 +105,7 @@ format:
 		}; \
 		if [ "$$scoped" -eq 0 ]; then \
 			uv run ruff check --fix .; uv run ruff format .; \
-			prettier_targets=(); for p in README.md AGENTS.md; do [ -f "$$p" ] && prettier_targets+=("$$p"); done; [ -d docs ] && prettier_targets+=("docs/**/*.md"); [ "$${#prettier_targets[@]}" -gt 0 ] && npx --yes prettier --write "$${prettier_targets[@]}"; \
+			prettier_targets=(); for p in README.md; do [ -f "$$p" ] && prettier_targets+=("$$p"); done; [ -d docs ] && prettier_targets+=("docs/**/*.md"); [ "$${#prettier_targets[@]}" -gt 0 ] && npx --yes prettier --write "$${prettier_targets[@]}"; \
 			if [ -d frontend ] && [ -f frontend/package.json ]; then (cd frontend && run_frontend_format .); fi; \
 			if [ -f Cargo.toml ]; then cargo fmt --all; fi; \
 		else \

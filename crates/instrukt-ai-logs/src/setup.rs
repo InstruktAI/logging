@@ -495,6 +495,7 @@ mod tests {
     /// Spec `log_rotation/retention-window` UC-RW1: the newsyslog line keeps
     /// the declared archive depth in its count field, rotates at 50 MB, keeps
     /// archives `600` and gzip-compressed (`Z`), with glob expansion (`G`).
+    // spec: project/logging/spec/feature/log_rotation/retention-window UC-RW1
     #[test]
     fn uc_rw1_newsyslog_declares_the_archive_depth() {
         let line = newsyslog_conf(Path::new("/s/instrukt-ai"));
@@ -509,6 +510,7 @@ mod tests {
 
     /// Spec `log_rotation/retention-window` UC-RW2: the logrotate stanza keeps
     /// the same archive depth in its `rotate` directive and rotates at 50 MB.
+    // spec: project/logging/spec/feature/log_rotation/retention-window UC-RW2
     #[test]
     fn uc_rw2_logrotate_declares_the_same_archive_depth() {
         let conf = logrotate_conf(Path::new("/s/instrukt-ai"));

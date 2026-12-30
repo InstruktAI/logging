@@ -1,18 +1,27 @@
-# Logging contract
+---
+description: The one contract both writers and the rotation setup follow — names, log location, line format, redaction, environment variables and selection, file handling, runtime failures and rotation.
+---
+
+# Logging Contract — Spec
+
+## What it is
 
 This is the single contract both writers follow: the Python SDK
 (`instrukt_ai_logging.configure_logging`) and the Rust crate
 (`instrukt-ai-logging`). Given the same app name, environment and calls,
 both write the same lines to the same file.
 
-The executable form of this contract is [`conformance/`](../conformance/README.md).
+The executable form of this contract is [`conformance/`](../../../conformance/README.md).
 The `writer/*.json` cases run against both writers in the same CI. Where this
 document and a case disagree, treat it as a defect and fix one of them; never
 skip a case on one side.
 
-Design intent (why the contract looks like this) lives in [`design.md`](design.md).
+Design intent (why the contract looks like this) lives in
+`project/logging/design/architecture`.
 
-## Changes from 0.6.x
+## Canonical fields
+
+### Changes from 0.6.x
 
 0.7.0 makes two deliberate corrections. Both writers implement them.
 
@@ -26,7 +35,7 @@ Design intent (why the contract looks like this) lives in [`design.md`](design.m
    those loggers are "forced to WARNING+", and they now are: they pass at
    WARNING and above.
 
-## Changes in the writer-hardening release
+### Changes in the writer-hardening release
 
 Every output difference a consumer can see, in both writers unless marked:
 
@@ -60,7 +69,7 @@ Every output difference a consumer can see, in both writers unless marked:
     came before it. An `sk-` key that the cut leaves fewer than ten
     characters of is still redacted ([Values](#values)).
 
-## Names
+### Names
 
 Every name comes from the one `app` string passed at initialization. It is
 normalized three ways:
@@ -73,7 +82,7 @@ normalized three ways:
 
 An app string that normalizes to empty is an error at initialization.
 
-## Location
+### Location
 
 ```
 $XDG_STATE_HOME/instrukt-ai/<app>/<stem>.log
@@ -111,7 +120,7 @@ Several processes of one app can each write their own `<source>.log` into the
 same directory. The reader (`instrukt-ai-logs`) merges every `*.log*` file in
 that directory by timestamp.
 
-## Line format
+### Line format
 
 Each event is exactly one line, terminated by `\n`:
 
@@ -135,7 +144,7 @@ Each event is exactly one line, terminated by `\n`:
   - A field whose key does not fully match `^[A-Za-z_][A-Za-z0-9_.-]*$` is
     dropped.
 
-### Line limit
+#### Line limit
 
 A formatted line, without its `\n` and with its timestamp, is at most
 **16384 bytes** of UTF-8. A tail window of even a few hundred lines then stays
@@ -166,7 +175,7 @@ are redacted and truncated as they are recorded, and once an
 event's fields certainly make the line too long, a field that sorts at or
 after the first one that certainly cannot be kept is not formatted at all.
 
-### Values
+#### Values
 
 | Type | Written as |
 | --- | --- |
@@ -259,7 +268,7 @@ case pins them:
   strings cannot hold surrogates, so a Python unit test pins this, not a
   conformance case.
 
-## Redaction
+### Redaction
 
 **Redaction is a last safety net, not secret handling.** Exactly three token
 shapes are recognised: Telegram bot tokens in `api.telegram.org/bot…` URLs,
@@ -286,7 +295,7 @@ not a sequence of regex replacements:
 
 The result does not depend on the order of the rules.
 
-### Character sets
+#### Character sets
 
 The rules use three named character sets. They are spelled out instead of
 written as `\b`, `\w` or `\s`, because regex engines disagree on those for
@@ -302,7 +311,7 @@ A **boundary before** position *i* holds when *i* is the start of the text or
 the character before *i* is not in `WORD`. A **boundary after** a position
 holds when it is the end of the text or the character there is not in `WORD`.
 
-### Rules
+#### Rules
 
 Each rule defines only the secret span. The literal that introduces it, and a
 separator, stay in the text.
@@ -348,7 +357,7 @@ The literals are case-sensitive. In words:
   `<REDACTED>`: `Bearer api.telegram.org/bot12:AB/send` becomes
   `Bearer <REDACTED>`.
 
-### Guarantee
+#### Guarantee
 
 The writers' own tests prove this property against 0.8.0, which applied the
 three regular expressions `(api\.telegram\.org/bot)([^/\s]+)`,
@@ -364,7 +373,7 @@ Redaction runs in time linear in the length of the text, in both writers.
 is kept small and high-signal on purpose. Add to it only with strong
 justification, and add a conformance case with it.
 
-## Environment
+### Environment
 
 The prefix is the env prefix from [Names](#names).
 
@@ -423,7 +432,7 @@ public path resolvers and app-specific readers read it on each resolution.
 - CSV items are trimmed, and empty items are ignored (`" httpx , ,telegram,"`
   is `httpx` and `telegram`).
 
-### Selection
+#### Selection
 
 A logger is an **app logger** when its name matches the app logger prefix.
 Every other logger is **third-party**.
@@ -473,7 +482,7 @@ Rust: the `instrukt-ai-logging` builder can declare additional app prefixes
 This serves workspaces whose crates (`instrukt_cli`, `instrukt_core`) do not
 sit under the app name.
 
-### `CRITICAL`, `FATAL` and `NOTSET`
+#### `CRITICAL`, `FATAL` and `NOTSET`
 
 These names exist for compatibility with Python's level names. Both writers
 follow Python's actual behaviour, and the `level_*notset*`, `level_critical_*`
@@ -496,7 +505,7 @@ and `level_fatal_*` writer cases pin it.
   of the `logging` module by name. That is incidental, and nothing should rely
   on it.
 
-## File handling
+### File handling
 
 - **Initialization.** The log directory is created, including parents. The
   file is opened for append (UTF-8), and created if missing.
@@ -565,7 +574,7 @@ and `level_fatal_*` writer cases pin it.
   power loss or kernel panic can lose the newest lines, the ones still in the
   page cache.
 
-### Runtime failures
+#### Runtime failures
 
 Startup and runtime fail differently, on purpose:
 
@@ -617,7 +626,7 @@ truncates it:
 - With the reopen check, the next write lands in the fresh `x.log`. That is the
   file the reader follows, and the one the next rotation sees.
 
-## Rotation
+### Rotation
 
 Writers never set up rotation. They only ensure the directory and file.
 Rotation is set up once per user by `instrukt-ai-log-setup`. It is idempotent,

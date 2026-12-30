@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../.instrukt/schemas/project-index.schema.json
+compression: off
+expanded:
+  - project/logging/concept/purpose
+  - project/logging/policy/conventions
+listed:
+  - project/logging/policy/reliability-checklist
+  - project/logging/spec/dependency-update-focus
+  - project/logging/spec/verification-substrate

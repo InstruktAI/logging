@@ -102,7 +102,7 @@ still refers to the open file and reopens it when it was moved or removed, so
 rotation set up by `instrukt-ai-log-setup` (newsyslog or logrotate, in user
 space) just works.
 
-The full contract: [`docs/contract.md`](https://github.com/InstruktAI/logging/blob/main/docs/contract.md).
+The full contract: [`docs/project/spec/contract.md`](https://github.com/InstruktAI/logging/blob/main/docs/project/spec/contract.md).
 
 ## License
 

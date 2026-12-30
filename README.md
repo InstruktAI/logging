@@ -8,7 +8,7 @@ One logging contract for InstruktAI services, in three parts:
 - **`instruktai-python-logger`**: the Python writer SDK (module
   `instrukt_ai_logging`, stdlib `logging`).
 
-Both writers follow the same contract, [`docs/contract.md`](docs/contract.md):
+Both writers follow the same contract, [`docs/project/spec/contract.md`](docs/project/spec/contract.md):
 the same per-app env vars, the same single-line logfmt format, the same file
 location. A Rust service and a Python service of one app write identical lines
 into the same directory, and the tool reads both. The executable form of the
@@ -17,8 +17,8 @@ contract is the shared fixture tree under [`conformance/`](conformance/).
 The contract keeps logs useful from a tail window, for people and for AIs that
 only read the last lines: third-party noise is held back, every event is one
 human-readable line, secrets are redacted and very long values truncated.
-Background in [`docs/design.md`](docs/design.md); release process in
-[`docs/publishing.md`](docs/publishing.md).
+Background in [`docs/project/design/architecture.md`](docs/project/design/architecture.md); release process in
+[`docs/project/procedure/publishing.md`](docs/project/procedure/publishing.md).
 
 ## Install the tool
 
@@ -145,7 +145,7 @@ Per app, with the app name upper-cased as prefix (here `TELECLAUDE_`):
 | `TELECLAUDE_MUTED_LOGGERS` | comma-separated prefixes held at `WARNING`+, e.g. `teleclaude.cli.tui` | none |
 
 These four control selection; `{APP}_LOG_DIR` separately controls location. The longest matching prefix
-decides; the exact rules are in [`docs/contract.md`](docs/contract.md).
+decides; the exact rules are in [`docs/project/spec/contract.md`](docs/project/spec/contract.md).
 
 ## Log location
 
@@ -164,7 +164,7 @@ Once running, a line that cannot be written (a full disk, say) is dropped,
 never raised: it is counted (`failure_count()` in both writers) and reported
 on stderr at most once a minute, without the line's content. Lines are not
 `fsync`ed, so a power loss can lose the newest ones. A line is at most 16 KiB;
-see [`docs/contract.md`](docs/contract.md) for how longer ones are cut.
+see [`docs/project/spec/contract.md`](docs/project/spec/contract.md) for how longer ones are cut.
 
 Redaction of Bearer tokens, `sk-` keys and Telegram bot tokens is a last
 safety net: keep secrets out of logs with secret types (Rust `secrecy`,
@@ -184,7 +184,7 @@ timer running `logrotate` on Linux. Every 30 minutes, each log past 50 MB is
 rotated (50 MB is a trigger, not a cap) and 30 archives are kept, gzipped (on
 Linux the newest stays plain until the next rotation, `delaycompress`). On
 macOS a writer can lose one in-flight line per rotation, uncounted; see
-`docs/contract.md`, Rotation. Re-running on a wired machine reports healthy; problems are
+`docs/project/spec/contract.md`, Rotation. Re-running on a wired machine reports healthy; problems are
 printed and the exit code is 1. The writers never touch rotation; they reopen
 their file when it has been rotated away. No `/etc` configuration and no sudo.
 

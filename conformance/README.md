@@ -1,6 +1,6 @@
 # Conformance fixtures
 
-Language-neutral cases that pin the logging contract (`docs/contract.md`).
+Language-neutral cases that pin the logging contract (`docs/project/spec/contract.md`).
 Every case is one JSON file, and this directory is the only fixture tree.
 `writer/` cases are run by both writers in the same CI (the Python test suite
 and the `instrukt-ai-logging` crate's tests); a case that one writer cannot run

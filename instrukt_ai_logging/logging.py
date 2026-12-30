@@ -139,7 +139,7 @@ class UtcMillisFormatter(logging.Formatter):
 _SAFE_BARE_VALUE = re.compile(r"^[A-Za-z0-9._/:+-]+$")
 _SAFE_KEY = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]*$")
 
-# Redaction (docs/contract.md, Redaction) is a set of secret spans found on the
+# Redaction (docs/project/spec/contract.md, Redaction) is a set of secret spans found on the
 # original text, merged, then each replaced by `<REDACTED>`. Every rule finds
 # its spans by search rather than by regex substitution, so that no match
 # consumes text another match could use, and in linear time on any input.
@@ -298,7 +298,7 @@ def _redact_text(text: str, cut: bool = False) -> str:
     return "".join(parts)
 
 
-# The capture limit (docs/contract.md, Values): only the first this many
+# The capture limit (docs/project/spec/contract.md, Values): only the first this many
 # characters of the message and of each string value are processed at all, the
 # same cut as the Rust writer's bounded capture. More than a line can hold.
 _CAPTURE_CHARS = 16 * 1024 + 1024
@@ -310,7 +310,7 @@ def _truncate_text(text: str, max_chars: int) -> str:
     return text
 
 
-# Escaped inside quotes (docs/contract.md, Values): `\\`, `"`, LF and CR with
+# Escaped inside quotes (docs/project/spec/contract.md, Values): `\\`, `"`, LF and CR with
 # their short escapes; every other C0 control, DEL, C1 and the bidi controls as
 # `\u` and four lowercase hex digits, so no value can drive the terminal a log
 # is read in, or reorder what it shows. A lone surrogate (an undecodable byte
@@ -381,7 +381,7 @@ def _render_text(text: str, *, force_quote: bool = False) -> str:
     return f'"{_escape_quotes(text)}"'
 
 
-# The line limit (docs/contract.md, Line limit): a formatted line, without its
+# The line limit (docs/project/spec/contract.md, Line limit): a formatted line, without its
 # newline, is at most this many bytes of UTF-8.
 _MAX_LINE_BYTES = 16 * 1024
 _DROPPED_MARKER = " fields_dropped="
@@ -639,7 +639,7 @@ def _under(name: str, prefix: str) -> bool:
 
 
 class _Selection:
-    """The resolved selection policy (docs/contract.md, Selection).
+    """The resolved selection policy (docs/project/spec/contract.md, Selection).
 
     A logger's threshold comes from the longest matching prefix that has a level
     of its own (a muted prefix wins a tie, a `NOTSET` prefix is skipped), else

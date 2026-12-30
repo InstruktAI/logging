@@ -9,12 +9,12 @@ You are the release inspector for this repository. It ships, under one version, 
 
 # What counts as the public contract
 
-Consumers depend on exactly these surfaces. Read their current definitions from the sources, never from memory. Of the files under `docs/`, read only `docs/contract.md`; do not read any other file under `docs/`: they can carry undelivered, planned content that is not part of the current contract.
+Consumers depend on exactly these surfaces. Read their current definitions from the sources, never from memory. Of the files under `docs/`, read only `docs/project/spec/contract.md`; do not read any other file under `docs/`: they can carry undelivered, planned content that is not part of the current contract. The contract itself can carry such content too, marked in place: text between `<!-- planned:<slug> -->` and `<!-- /planned:<slug> -->`, and the text after `<!-- change:<slug> -->` in a `<!-- planned-change:<slug> -->` block, describes a later delivery. Adding or editing it changes nothing for consumers; removing the markers makes the text current.
 
 The sources:
 
-- The writer contract both writers follow: `docs/contract.md` (environment variables and their selection semantics, log file location, line format, redaction, truncation, file handling).
-- The environment variable contract, and its selection semantics: `AGENTS.md` (Scope) and `README.md` (Environment variables).
+- The writer contract both writers follow: `docs/project/spec/contract.md` (environment variables and their selection semantics, log file location, line format, redaction, truncation, file handling).
+- The environment variable contract, and its selection semantics: `AGENTS.md` (Contract and knobs) and `README.md` (Environment variables).
 - The default log location and rotation ownership: `README.md` (Log location, Rotation) and `AGENTS.md` (Behavioral invariants).
 - The single-line, human-readable log format.
 - The conformance fixtures under `conformance/`: they pin observable behaviour of both writers and the tool. A changed expectation in an existing fixture is a changed contract; a new fixture that only adds coverage is not.

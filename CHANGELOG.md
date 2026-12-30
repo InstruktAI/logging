@@ -21,7 +21,7 @@ Install or upgrade the tool with:
 
 The repository becomes InstruktAI/logging: a Rust tool, a Rust writer crate
 and the Python writer SDK, all following one contract,
-[`docs/contract.md`](docs/contract.md), pinned by the shared fixtures under
+[`docs/project/spec/contract.md`](docs/project/spec/contract.md), pinned by the shared fixtures under
 [`conformance/`](conformance/).
 
 ### Breaking: the commands move from the Python package to a Rust tool
