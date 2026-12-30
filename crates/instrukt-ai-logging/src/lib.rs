@@ -4,7 +4,7 @@
 //! InstruktAI logging contract for Rust.
 //!
 //! A [`tracing`] layer that writes single-line logfmt to the shared InstruktAI
-//! log location, following the same contract (`docs/contract.md` in the
+//! log location, following the same contract (`docs/project/spec/contract.md` in the
 //! repository) as the Python writer `instrukt_ai_logging`, line for line:
 //!
 //! ```text
@@ -47,7 +47,7 @@
 //! `hyper::client`. The app's own prefix is the app name lower-cased with runs
 //! of other characters turned into `_` (`my-app` → `my_app`); add sibling crates
 //! with [`Builder::app_prefix`]. Level names are case-insensitive in ASCII
-//! (values are trimmed of ASCII whitespace only, see `docs/contract.md`): `TRACE`,
+//! (values are trimmed of ASCII whitespace only, see `docs/project/spec/contract.md`): `TRACE`,
 //! `DEBUG`, `INFO`, `WARN`/`WARNING`, `ERROR`, `CRITICAL`/`FATAL` (nothing
 //! tracing can emit passes), `NOTSET` (the prefix has no level of its own:
 //! app targets fall back to the root threshold, and a `NOTSET` third-party

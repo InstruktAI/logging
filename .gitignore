@@ -1,87 +1,43 @@
+# Python
 __pycache__/
 *.py[cod]
+*.egg-info/
+.venv/
+venv/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
-.history/
-*.egg-info/
+.coverage
+htmlcov/
 dist/
 build/
 
-# Local AI config artifacts
-.antigravitycli/
+# Rust
+/target/
+
+# Logs, secrets and local state
+*.log
+logs/
+*.pid
+.env
+.env.local
+
+# Agent and tool state kept on this computer
+.instrukt/
 .claude/
 .codex/
 .gemini/
-
-# TeleClaude worktree infrastructure state (changes with every prep cycle)
+.antigravitycli/
+.playwright-mcp/
 .teleclaude/
-**/index.yaml
-# Inflated per-domain baselines generated beside their source manifest and
-# exposed via the whole-tree docs symlink at ~/.teleclaude/docs/<domain>/.
-docs/global/*/domain-baseline.md
-
-# Generated agent instructions — source of truth is AGENTS.master.md; the
-# inflated AGENTS.md/CLAUDE.md build artifacts are never tracked.
-AGENTS.md
-CLAUDE.md
-
-# Integration/worker git worktrees (operational, never tracked)
+graphify-out/
 /trees/
 
-# Blueprint engine working directory (graphify cache/output; the published
-# Blueprint lives under .teleclaude/blueprint/). Never tracked.
-graphify-out/
-
-# TeleClaude blessed defaults
+# Editors and operating systems
 .DS_Store
 Thumbs.db
+.idea/
+.history/
 *.swp
 *~
-.idea/
 *.bak*
-.env
-.env.local
-*.log
-logs/
-uv.*
-!uv.lock
-.venv
-*.pid
-*.db
-*.db-journal
-.playwright-mcp/
-scratchpad/
-workspace/
-trees/
-teleclaude-mcp.local.jsonc
-*.yml.lock
-.env.lock
-invitations.json.lock
-todos.db
-todos.db-wal
-todos.db-shm
-docs/global/*/domain-baseline-bundle.md
-publications/inbox/*
-!publications/inbox/.gitkeep
-.venv/
-venv/
-.coverage
-htmlcov/
-
-# TeleClaude blessed defaults
-_.swp
-_~
-_.bak_
-\*.log
-uv.\*
-_.pid
-_.db
-\*.db-journal
-\*.yml.lock
-\*_/index.yaml
-docs/global/_/domain-baseline-bundle.md
-publications/inbox/\*
-
-# Rust build output (one shared target dir for all worktrees)
-/target/

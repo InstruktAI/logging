@@ -81,7 +81,7 @@ fi
 # verification only through GET /api/v1/me, which refuses API tokens (it is
 # cookie-only: AuthCheck::only_cookie() in crates.io's
 # src/controllers/user/me.rs), so a verified email cannot be checked here;
-# docs/publishing.md lists it as an account precondition.
+# docs/project/procedure/publishing.md lists it as an account precondition.
 if [ -n "${CARGO_REGISTRY_TOKEN:-}" ]; then ok "CARGO_REGISTRY_TOKEN is set"; else fail "secret CARGO_REGISTRY_TOKEN is empty"; fi
 if [ -n "${PYPI_TOKEN:-}" ]; then ok "PYPI_TOKEN is set"; else fail "secret PYPI_TOKEN is empty"; fi
 

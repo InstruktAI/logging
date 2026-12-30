@@ -1,4 +1,4 @@
-//! Secret redaction (`docs/contract.md`, Redaction).
+//! Secret redaction (`docs/project/spec/contract.md`, Redaction).
 //!
 //! Redaction is a set of secret spans found on the original text: every rule
 //! finds its spans at each candidate position on its own, overlaps allowed,

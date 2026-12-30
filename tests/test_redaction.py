@@ -1,4 +1,4 @@
-"""Redaction boundaries and whitespace classes (docs/contract.md, Redaction).
+"""Redaction boundaries and whitespace classes (docs/project/spec/contract.md, Redaction).
 
 The conformance cases pin these through the formatter; these pin the edges of
 the patterns themselves, mirrored by the Rust writer's unit tests.

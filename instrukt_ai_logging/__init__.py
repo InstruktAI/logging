@@ -1,6 +1,6 @@
 """InstruktAI logging standard library.
 
-See `README.md` for usage and `docs/design.md` for design intent.
+See `README.md` for usage and `docs/project/design/architecture.md` for design intent.
 """
 
 from importlib.metadata import PackageNotFoundError

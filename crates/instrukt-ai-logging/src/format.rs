@@ -17,7 +17,7 @@ pub const DEFAULT_MAX_MESSAGE_CHARS: usize = 4000;
 pub const MAX_LINE_BYTES: usize = 16 * 1024;
 
 /// The most characters of the message and of each string value that are
-/// captured at all (`docs/contract.md`, Values). Every later step (redaction,
+/// captured at all (`docs/project/spec/contract.md`, Values). Every later step (redaction,
 /// truncation, escaping, the line limit) sees only these. More than a line can
 /// hold, since every character takes at least one byte.
 pub(crate) const CAPTURE_CHARS: usize = MAX_LINE_BYTES + 1024;

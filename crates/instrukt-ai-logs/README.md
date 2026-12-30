@@ -63,7 +63,7 @@ The arguments, output, exit codes, rotation files and scheduler labels match
 the 0.6.x Python commands they replace, apart from the changes listed in the
 [changelog](https://github.com/InstruktAI/logging/blob/main/CHANGELOG.md). The
 full logging contract:
-[`docs/contract.md`](https://github.com/InstruktAI/logging/blob/main/docs/contract.md).
+[`docs/project/spec/contract.md`](https://github.com/InstruktAI/logging/blob/main/docs/project/spec/contract.md).
 
 ## License
 

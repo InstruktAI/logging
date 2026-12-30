@@ -4,7 +4,7 @@
 # in .github/workflows/auto-release.yml calls build-verify.yml, which builds and
 # verifies these artifacts at the final version before anything is tagged or
 # published, then uploads exactly those verified files to a draft GitHub
-# Release. docs/publishing.md describes the order.
+# Release. docs/project/procedure/publishing.md describes the order.
 [workspace]
 members = ["cargo:."]
 

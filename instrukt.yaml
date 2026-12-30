@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=.instrukt/schemas/instrukt.schema.json
+schema_version: 9
+project: logging
+github:
+  repository: InstruktAI/logging
+modules:
+  todos: true
+regenerable:
+  - target
+  - .venv
