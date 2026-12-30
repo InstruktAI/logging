@@ -35,8 +35,8 @@ benchmarks release nothing.
   tool promises Python's regular expressions; the `filter_*` cases in
   `conformance/reader` pin that. A changed expectation there is a changed
   contract, not a fixture to update.
-- **`regex`** and **`time`** produce the redaction and the timestamp of every
-  line. The `conformance/writer` cases decide, unchanged.
+- **`memchr`** finds the secrets the Rust writer redacts, and **`time`** makes the
+  timestamp of its lines. The `conformance/writer` cases decide, unchanged.
 - **`tracing`, `tracing-subscriber`** are part of the writer crate's public
   interface: services pass its layer to their own subscriber. A version they
   cannot combine with theirs breaks them.

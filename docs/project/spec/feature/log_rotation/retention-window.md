@@ -17,9 +17,9 @@ discards the oldest.
 
 The depth is the only retention setting, and it is the same on macOS and Linux:
 the tool declares it once and writes it into both rotation configurations.
-There is no setting per app and no expiry by age. The number, the size that
-makes a file due for rotation and the interval at which that is checked are in
-`project/logging/spec/contract`, under Rotation.
+There is no setting per app and no expiry by age. `project/logging/spec/contract`
+states the number, the size that makes a file due for rotation, and the interval
+at which that is checked.
 
 ### What the depth promises
 
@@ -72,7 +72,7 @@ And a log file is due for rotation once it reaches the declared size
 - Archives are discarded only by a rotation. On a computer where rotation was
   never wired, everything is kept and the files grow without bound.
 - On macOS a rotation can cost each writer one line that was on its way
-  (`project/logging/spec/contract`, under Rotation).
+  (`project/logging/spec/contract`).
 
 ## See Also
 

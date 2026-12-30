@@ -71,7 +71,7 @@ important service logs out of the window.
 - Spotlighting some third-party loggers holds every other one at WARNING and
   above. Muting holds a logger there whether it is the app's own or not, so a
   noisy part of an app can be silenced too.
-- Their names, defaults and exact rules are in the contract, under Environment.
+- `project/logging/spec/contract` holds their names, defaults and exact rules.
 
 ### One tool, two writers
 
@@ -115,7 +115,7 @@ contract of this project covers application logs only.
   rotation all belong to the user, so this means a genuine local
   misconfiguration.
 - **A line cannot be written later.** The line is dropped, counted and reported
-  on stderr; the service continues (contract, Runtime failures).
+  on stderr; the service continues (`project/logging/spec/contract`).
 - **Rotation was never wired, or its scheduler refuses.** Logging continues and
   the files grow without bound. `instrukt-ai-log-setup` reports the problem and
   exits with an error; no writer warns about it.
