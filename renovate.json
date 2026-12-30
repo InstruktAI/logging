@@ -26,6 +26,13 @@
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["github-runner"],
       "enabled": false
+    },
+    {
+      "description": "Consume InstruktAI/workflows at its floating major tag (@v1/#v1) per ci-pipeline-conventions; only major releases warrant an update",
+      "matchManagers": ["github-actions", "renovate-config"],
+      "matchPackageNames": ["InstruktAI/workflows", "/^InstruktAI\\/workflows\\//i"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "enabled": false
     }
   ]
 }
