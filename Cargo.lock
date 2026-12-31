@@ -362,7 +362,7 @@ dependencies = [
 
 [[package]]
 name = "instrukt-ai-logging"
-version = "0.10.7"
+version = "0.10.8"
 dependencies = [
  "codspeed-divan-compat",
  "libc",
@@ -378,7 +378,7 @@ dependencies = [
 
 [[package]]
 name = "instrukt-ai-logs"
-version = "0.10.7"
+version = "0.10.8"
 dependencies = [
  "clap",
  "ctrlc",
