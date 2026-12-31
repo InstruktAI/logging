@@ -1,0 +1,43 @@
+name: CodeQL
+
+# CodeQL code scanning from the org's shared pipeline, in place of GitHub's
+# default setup, which analyses every push to main whatever it changed. It runs
+# when a file an analysed language is read from changes, and over main once a
+# week, because new queries find old code. GitHub refuses its results while
+# default setup is on, so the two never run side by side.
+on:
+  pull_request:
+    branches: ["main"]
+    paths: &analysed
+      - "**/*.rs"
+      - "**/Cargo.toml"
+      - "**/Cargo.lock"
+      - "rust-toolchain*"
+      - ".cargo/**"
+      - "**/*.py"
+      - ".github/workflows/**"
+      - "**/action.yml"
+      - "**/action.yaml"
+  push:
+    branches: ["main"]
+    paths: *analysed
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  codeql:
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: InstruktAI/workflows/.github/workflows/codeql.yml@v1
+    with:
+      languages: '["actions", "python", "rust"]'
